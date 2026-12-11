@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scrap Investigation Selection</title>
+<style>
+  :root { font-family: system-ui, Segoe UI, sans-serif; color-scheme: light dark; }
+  body { min-height: 75vh; display: grid; place-items: center; margin: 0; padding: 20px; }
+  main { width: min(100%, 420px); text-align: center; }
+  button { background: #1769aa; color: white; font: 700 1.25rem system-ui; border: 0; border-radius: 12px; padding: 22px 32px; cursor: pointer; width: 100%; }
+  button:focus-visible { outline: 3px solid orange; outline-offset: 3px; }
+  #result { margin-top: 22px; font-size: 2.5rem; font-weight: 800; min-height: 3.5rem; }
+  .true { color: #138a45; } .false { color: #888; }
+  p { opacity: .75; }
+</style>
+</head>
+<body>
+<main>
+<h1>Scrap Investigation</h1>
+<p>4.2% chance of TRUE on each click</p>
+<button id="select" type="button">Check Casting</button>
+<div id="result" role="status" aria-live="polite">Ready</div>
+</main>
+<script>
+  const button = document.getElementById('select');
+  const result = document.getElementById('result');
+  button.addEventListener('click', () => {
+    const selected = Math.random() < 0.042;
+    result.textContent = selected ? 'TRUE' : 'FALSE';
+    result.className = selected ? 'true' : 'false';
+  });
+</script>
+</body>
+</html>
